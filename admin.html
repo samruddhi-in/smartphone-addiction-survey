@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Survey Responses</title>
+</head>
+
+<body>
+
+<h1>Survey Responses</h1>
+
+<div id="data"></div>
+
+<script>
+
+let responses = JSON.parse(localStorage.getItem("surveyResponses")) || [];
+
+let output="";
+
+responses.forEach(function(r){
+
+output += `
+<hr>
+Name: ${r.name} <br>
+Age: ${r.age} <br>
+Relation: ${r.relation} <br>
+Opinion: ${r.q20} <br>
+`;
+
+});
+
+document.getElementById("data").innerHTML = output;
+
+</script>
+
+</body>
+</html>
